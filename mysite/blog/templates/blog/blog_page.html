@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block body_class %}template-blogpage{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Başlık ve meta bilgiler -->
+                <article>
+                    <header class="mb-4">
+                        <h1 class="display-4">{{ page.title }}</h1>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar-alt"></i> {{ page.date }}
+                                {% if page.categories.all %}
+                                    <span class="mx-2">|</span>
+                                    {% for category in page.categories.all %}
+                                        <span class="badge badge-primary me-1">
+                                            {% if category.icon %}<i class="{{ category.icon }}"></i>{% endif %}
+                                            {{ category.name }}
+                                        </span>
+                                    {% endfor %}
+                                {% endif %}
+                            </small>
+                        </div>
+                        
+                        {% if page.intro %}
+                            <p class="lead">{{ page.intro }}</p>
+                        {% endif %}
+                    </header>
+
+                    <!-- Ana resim -->
+                    {% if page.main_image %}
+                        <div class="mb-4">
+                            {% image page.main_image width-800 as img %}
+                            <img src="{{ img.url }}" class="img-fluid rounded shadow" alt="{{ page.title }}">
+                        </div>
+                    {% endif %}
+
+                    <!-- İçerik -->
+                    <div class="blog-content">
+                        {% for block in page.body %}
+                            {% if block.block_type == 'heading' %}
+                                <h2 class="mt-4 mb-3">{{ block.value }}</h2>
+                            {% elif block.block_type == 'paragraph' %}
+                                <div class="mb-3">{{ block.value|richtext }}</div>
+                            {% elif block.block_type == 'image' %}
+                                <div class="text-center my-4">
+                                    {% image block.value width-600 as img %}
+                                    <img src="{{ img.url }}" class="img-fluid rounded shadow" alt="">
+                                </div>
+                            {% elif block.block_type == 'quote' %}
+                                <blockquote class="blockquote text-center my-4">
+                                    <p class="mb-0">{{ block.value }}</p>
+                                </blockquote>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- Galeri -->
+                    {% if page.gallery_images.all %}
+                        <div class="mt-5">
+                            <h3><i class="fas fa-images"></i> Galeri</h3>
+                            <div class="row">
+                                {% for gallery_image in page.gallery_images.all %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card">
+                                            {% image gallery_image.image fill-300x200 as img %}
+                                            <img src="{{ img.url }}" class="card-img-top" alt="{{ gallery_image.caption }}">
+                                            {% if gallery_image.caption %}
+                                                <div class="card-body p-2">
+                                                    <small class="text-muted">{{ gallery_image.caption }}</small>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- Etiketler -->
+                    {% if page.tags.all %}
+                        <div class="mt-4">
+                            <h6>Etiketler:</h6>
+                            {% for tag in page.tags.all %}
+                                <span class="badge badge-light me-1">{{ tag.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </article>
+
+                <!-- İlgili gönderiler -->
+                {% if related_posts %}
+                    <div class="mt-5">
+                        <h3><i class="fas fa-thumbs-up"></i> Benzer Gönderiler</h3>
+                        <div class="row">
+                            {% for post in related_posts %}
+                                <div class="col-md-4 mb-3">
+                                    <div class="card h-100">
+                                        {% if post.main_image %}
+                                            {% image post.main_image fill-250x150 as img %}
+                                            <img src="{{ img.url }}" class="card-img-top" alt="{{ post.title }}">
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h6 class="card-title">
+                                                <a href="{% pageurl post %}" class="text-decoration-none">{{ post.title }}</a>
+                                            </h6>
+                                            <small class="text-muted">{{ post.date }}</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Navigasyon -->
+                <div class="mt-4">
+                    <a href="{% pageurl page.get_parent %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left"></i> Blog'a Geri Dön
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 20px;">
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-share-alt"></i> Paylaş</h5>
+                        </div>
+                        <div class="card-body">
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" 
+                               class="btn btn-primary btn-sm me-2" target="_blank">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </a>
+                            <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ page.title }}" 
+                               class="btn btn-info btn-sm me-2" target="_blank">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="https://wa.me/?text={{ page.title }} {{ request.build_absolute_uri }}" 
+                               class="btn btn-success btn-sm" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-route"></i> Seyahat İpuçları</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-passport text-primary"></i> Pasaport kontrolü yapın</li>
+                                <li class="mb-2"><i class="fas fa-money-bill-wave text-success"></i> Para birimi bilgisi edinin</li>
+                                <li class="mb-2"><i class="fas fa-language text-info"></i> Temel dil bilgisi öğrenin</li>
+                                <li class="mb-2"><i class="fas fa-map text-warning"></i> Harita ve rehber alın</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

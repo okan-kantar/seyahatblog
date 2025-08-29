@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block body_class %}template-homepage{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero-section bg-primary text-white py-5">
+        <div class="container">
+            <div class="row align-items-center min-vh-50">
+                <div class="col-lg-6">
+                    <h1 class="display-3 fw-bold mb-4">
+                        <i class="fas fa-mountain"></i> Balkan Turu
+                    </h1>
+                    <p class="lead mb-4">
+                        Balkanlarda unutulmaz anılar biriktirdik. Güzel manzaralar, tarih dolu şehirler ve lezzetli yemeklerle dolu seyahatimizi sizlerle paylaşıyoruz.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="/blog/" class="btn btn-light btn-lg">
+                            <i class="fas fa-book-open"></i> Blog'u Keşfet
+                        </a>
+                        <a href="#countries" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-map"></i> Ülkeleri Gör
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="hero-image">
+                        <i class="fas fa-globe-europe fa-10x opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countries Section -->
+    <section id="countries" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 mb-3">Gezdiğimiz Ülkeler</h2>
+                <p class="lead text-muted">Her biri kendine özgü güzelliklerle dolu olan Balkan ülkeleri</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-flag fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Bosna Hersek</h5>
+                            <p class="card-text">Saraybosna'nın tarihi sokaklarından Mostar'ın ünlü köprüsüne kadar.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-church fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Sırbistan</h5>
+                            <p class="card-text">Belgrad'ın canlı gece hayatı ve Novi Sad'ın sakin atmosferi.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-mountain fa-3x text-info"></i>
+                            </div>
+                            <h5 class="card-title">Karadağ</h5>
+                            <p class="card-text">Muhteşem dağlar ve kristal berraklığında Adriyatik kıyıları.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-water fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Hırvatistan</h5>
+                            <p class="card-text">Dubrovnik'in surlarından Plitvice Göllerinin doğal güzelliğine.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-tree fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Slovenya</h5>
+                            <p class="card-text">Ljubljana'nın büyüleyici merkezi ve Bled Gölü'nün masalsı manzarası.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="mb-3">
+                                <i class="fas fa-heart fa-3x text-danger"></i>
+                            </div>
+                            <h5 class="card-title">Ve Daha Fazlası</h5>
+                            <p class="card-text">Her köşesi ayrı bir hikaye barındıran bu güzel coğrafya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                        <h3 class="display-6 fw-bold">5</h3>
+                        <p class="text-muted">Ülke</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <i class="fas fa-city fa-3x text-success mb-3"></i>
+                        <h3 class="display-6 fw-bold">15+</h3>
+                        <p class="text-muted">Şehir</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <i class="fas fa-camera fa-3x text-info mb-3"></i>
+                        <h3 class="display-6 fw-bold">500+</h3>
+                        <p class="text-muted">Fotoğraf</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="stat-item">
+                        <i class="fas fa-calendar-days fa-3x text-warning mb-3"></i>
+                        <h3 class="display-6 fw-bold">21</h3>
+                        <p class="text-muted">Gün</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="display-5 mb-4">Seyahat Hikayelerimizi Takip Edin</h2>
+            <p class="lead mb-4">Her gün yeni içerikler ve fotoğraflarla sizi de bu güzel yolculuğa dahil ediyoruz.</p>
+            <a href="/blog/" class="btn btn-light btn-lg">
+                <i class="fas fa-arrow-right"></i> Blog'a Git
+            </a>
+        </div>
+    </section>
+{% endblock %}
